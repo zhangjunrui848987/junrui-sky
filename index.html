@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="「均睿的藍天」YouTube 頻道介紹——原創角色故事動畫，敬請期待。" />
-        <meta property="og:type" content="website" />
+    <meta name="description" content="「均睿的藍天」YouTube 頻道介紹——原創角色故事動畫，影片已上線、持續更新中，還有紙飛機翱翔小遊戲可以玩。" />
+    <link rel="icon" href="data:," />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="均睿的藍天｜頻道介紹" />
-    <meta property="og:description" content="「均睿的藍天」YouTube 頻道介紹——原創角色故事動畫，敬請期待。" />
+    <meta property="og:description" content="「均睿的藍天」YouTube 頻道介紹——原創角色故事動畫，影片已上線、持續更新中。" />
     <meta property="og:url" content="https://junrui-sky.duckdns.org/" />
     <meta property="og:image" content="https://junrui-sky.duckdns.org/share-card.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="均睿的藍天｜頻道介紹" />
-    <meta name="twitter:description" content="「均睿的藍天」YouTube 頻道介紹——原創角色故事動畫，敬請期待。" />
+    <meta name="twitter:description" content="「均睿的藍天」YouTube 頻道介紹——原創角色故事動畫，影片已上線、持續更新中。" />
     <meta name="twitter:image" content="https://junrui-sky.duckdns.org/share-card.png" />
-    <link rel="icon" href="data:," />
     <title>均睿的藍天｜頻道介紹</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -403,14 +403,18 @@
       }
       .plane {
         position: absolute;
-        left: 4%;
-        bottom: 12px;
-        width: 46px;
-        height: 46px;
+        right: 6%;
+        top: 8px;
+        width: 52px;
+        height: 52px;
         color: var(--sky);
-        opacity: 0;
         pointer-events: none;
         filter: drop-shadow(0 6px 10px rgba(11, 111, 196, 0.35));
+        animation: plane-float 3.2s ease-in-out infinite;
+      }
+      @keyframes plane-float {
+        0%, 100% { transform: translateY(0) rotate(4deg); }
+        50% { transform: translateY(-12px) rotate(-3deg); }
       }
       .btn-sky {
         background: var(--sky);
@@ -425,6 +429,196 @@
         font-weight: 500;
         max-width: 36em;
       }
+
+      /* ---------- Paper plane game (fullscreen overlay) ---------- */
+      .game-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        background: linear-gradient(to bottom, #1a6fd4 0%, #4db2f5 55%, #bfe6ff 100%);
+        overflow: hidden;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .game-overlay[hidden] { display: none; }
+      .game-overlay canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .game-hud {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 0;
+        pointer-events: none;
+        color: #fff;
+      }
+      .hud-stats {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .hud-stat {
+        background: rgba(6, 42, 74, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 14px;
+        padding: 6px 16px 8px;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        min-width: 96px;
+      }
+      .hud-stat .hud-k {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        opacity: 0.85;
+        line-height: 1.4;
+      }
+      .hud-stat .hud-v {
+        display: block;
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.25;
+        font-variant-numeric: tabular-nums;
+      }
+      .hud-stat .hud-v .gold { color: #ffd166; }
+      .game-exit {
+        pointer-events: auto;
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: rgba(6, 42, 74, 0.45);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.98rem;
+        font-weight: 700;
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        flex: none;
+      }
+      .game-exit:hover { background: rgba(6, 42, 74, 0.65); }
+      .game-hint {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        margin: 0;
+        padding: 8px 20px;
+        border-radius: 999px;
+        background: rgba(6, 42, 74, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        font-size: 0.98rem;
+        font-weight: 500;
+        text-align: center;
+        white-space: nowrap;
+        max-width: calc(100vw - 32px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
+      }
+      .game-hint.faded { opacity: 0; }
+      .game-toast {
+        position: absolute;
+        left: 50%;
+        top: 22%;
+        transform: translate(-50%, -50%);
+        margin: 0;
+        font-family: "Noto Serif TC", "Songti TC", serif;
+        font-weight: 900;
+        font-size: clamp(2rem, 8vw, 3.4rem);
+        letter-spacing: 0.08em;
+        color: #fff;
+        text-shadow: 0 4px 24px rgba(6, 42, 74, 0.55);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        white-space: nowrap;
+      }
+      .game-toast.show { opacity: 1; }
+      .fail-panel {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(430px, calc(100vw - 36px));
+        background: rgba(7, 32, 56, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 26px;
+        padding: 34px 28px 30px;
+        text-align: center;
+        color: #fff;
+        box-shadow: 0 30px 70px rgba(3, 24, 44, 0.5);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .fail-panel[hidden] { display: none; }
+      .fail-panel h2 {
+        margin: 0;
+        font-size: clamp(2.4rem, 10vw, 3.2rem);
+        letter-spacing: 0.1em;
+        color: #ffd166;
+      }
+      .fail-panel .fail-sub { margin: 10px 0 0; font-size: 1.05rem; opacity: 0.92; }
+      .fail-panel .fail-score {
+        margin: 18px 0 0;
+        font-size: 1.1rem;
+      }
+      .fail-panel .fail-score strong {
+        font-size: 1.7rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .countdown-num {
+        margin: 20px 0 0;
+        font-family: "Noto Serif TC", serif;
+        font-weight: 900;
+        font-size: 3.6rem;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+      .countdown-label { margin: 2px 0 0; font-size: 0.98rem; opacity: 0.9; }
+      .countdown-track {
+        margin: 16px auto 0;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.22);
+        overflow: hidden;
+      }
+      .countdown-fill {
+        height: 100%;
+        width: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ffd166, #f2b33d);
+      }
+      .fail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 26px;
+      }
+      .fail-actions .btn { min-height: 52px; }
+      .btn-home {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+      .btn-home:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-2px); }
 
       /* ---------- Final CTA / footer ---------- */
       .final { text-align: center; }
@@ -597,6 +791,7 @@
         .reveal.in { animation: none; }
         .bar-talent, .bar-effort { transition: none; }
         .soon-status .pulse { animation: none; }
+        .plane { animation: none; }
         .btn { transition: none; }
       }
     </style>
@@ -623,7 +818,7 @@
         <p class="hero-handle">@均睿的藍天</p>
         <p class="hero-quote">
           天才是 <strong>1%</strong> 的天分加上 <strong>99%</strong> 的努力——
-          在這片藍天之下，一個個原創角色的故事，正準備起飛。
+          在這片藍天之下，原創角色的故事已經起飛，影片持續更新中。
         </p>
         <div class="hero-actions">
           <a
@@ -635,7 +830,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M23 12s0-3.85-.46-5.58a2.9 2.9 0 0 0-2.05-2.05C18.66 4 12 4 12 4s-6.66 0-8.49.37A2.9 2.9 0 0 0 1.46 6.42C1 8.15 1 12 1 12s0 3.85.46 5.58a2.9 2.9 0 0 0 2.05 2.05C5.34 20 12 20 12 20s6.66 0 8.49-.37a2.9 2.9 0 0 0 2.05-2.05C23 15.85 23 12 23 12ZM9.75 15.57V8.43L15.5 12l-5.75 3.57Z"/>
             </svg>
-            前往 YouTube 頻道
+            前往 YouTube 看影片
           </a>
           <button class="btn btn-glass" type="button" id="copyBtn">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -664,8 +859,9 @@
               分享給喜歡故事的你。
             </p>
             <p>
-              頻道才剛起步，首支影片正在準備中。就像簡介裡說的——
-              靠著 99% 的努力，一步一步，把想像中的藍天做成真的。
+              第一支影片已經上線，現在頻道上已經有好多支影片，
+              而且還在持續更新中。就像簡介裡說的——靠著 99% 的努力，
+              一步一步，把想像中的藍天做成真的。
             </p>
           </div>
           <aside class="about-card reveal" aria-label="頻道資訊">
@@ -674,7 +870,7 @@
               <li><span class="k">頻道名稱</span><span class="v">均睿的藍天</span></li>
               <li><span class="k">頻道代碼</span><span class="v">@均睿的藍天</span></li>
               <li><span class="k">頻道主題</span><span class="v">原創角色故事動畫</span></li>
-              <li><span class="k">目前狀態</span><span class="v">首支影片準備中</span></li>
+              <li><span class="k">目前狀態</span><span class="v">影片已上線 · 持續更新中</span></li>
               <li>
                 <span class="k">YouTube</span>
                 <span class="v">
@@ -716,8 +912,8 @@
               <span class="num" aria-hidden="true">03</span>
               <h3>一步步成長</h3>
               <p>
-                從第一支影片開始，邊做邊學、越做越好。
-                邀請你一起見證這個頻道從起飛到翱翔的過程。
+                從第一支影片到現在，邊做邊學、越做越好，影片持續更新。
+                邀請你一起見證這個頻道在藍天翱翔的過程。
               </p>
             </article>
           </div>
@@ -751,15 +947,16 @@
         </div>
       </section>
 
-      <!-- Coming soon -->
+      <!-- Paper plane game -->
       <section class="soon" aria-labelledby="soon-title">
         <div class="wrap">
           <div class="soon-panel reveal">
-            <span class="soon-status"><span class="pulse" aria-hidden="true"></span>敬請期待</span>
-            <h2 id="soon-title">首支影片，準備起飛</h2>
+            <span class="soon-status"><span class="pulse" aria-hidden="true"></span>影片已上線 · 持續更新中</span>
+            <h2 id="soon-title">紙飛機翱翔小遊戲</h2>
             <p class="lead">
-              頻道目前還沒有影片，第一支原創角色故事動畫正在製作中。
-              先放飛一架紙飛機，許個願，等它飛回來的時候，故事就要開始了。
+              故事已經在 YouTube 飛起來了，現在換你來飛！
+              點下去就能玩：操作紙飛機在藍天翱翔，穿過金色圓環得分，
+              小心別撞上浮島和烏雲——墜機的話，就會回到官網喔。
             </p>
             <div class="plane-stage" aria-hidden="true">
               <svg class="route" viewBox="0 0 760 150" preserveAspectRatio="none" fill="none">
@@ -779,9 +976,9 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M21.9 2.1 2.7 10.6c-.9.4-.9 1.7.1 2l4.8 1.5 1.9 5.8c.3.9 1.5 1.1 2.1.4l2.6-2.9 4.9 3.6c.8.6 2 .2 2.2-.8l2.3-16.4c.2-1.1-.9-2-1.7-1.7Z"/>
               </svg>
-              放飛紙飛機
+              開始玩紙飛機遊戲
             </button>
-            <p class="plane-msg" id="planeMsg" aria-live="polite"></p>
+            <p class="plane-msg">手機：手指拖曳移動紙飛機｜電腦：滑鼠移動，或用方向鍵 / WASD</p>
           </div>
         </div>
       </section>
@@ -791,8 +988,8 @@
         <div class="wrap reveal">
           <h2 id="final-title">一起抬頭，看這片藍天</h2>
           <p class="lead">
-            到 YouTube 訂閱「均睿的藍天」，第一支故事動畫上線時，
-            你就會是第一批看到它飛起來的人。
+            影片已經在 YouTube 上線了，現在就去看原創角色的故事，
+            也別忘了訂閱「均睿的藍天」，新影片上線時第一時間陪它起飛。
           </p>
           <a
             class="btn btn-yt"
@@ -812,7 +1009,7 @@
     <footer>
       <div class="wrap">
         <p class="foot-name">均睿的藍天</p>
-        <p>原創角色故事動畫 · 敬請期待</p>
+        <p>原創角色故事動畫 · 影片持續更新中</p>
         <p>
           <a href="https://m.youtube.com/@均睿的藍天" target="_blank" rel="noopener noreferrer">
             youtube.com/@均睿的藍天
@@ -820,6 +1017,40 @@
         </p>
       </div>
     </footer>
+
+    <!-- Paper plane game overlay -->
+    <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-label="紙飛機翱翔小遊戲" hidden>
+      <canvas id="gameCanvas"></canvas>
+      <div class="game-hud">
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-k">分數</span>
+            <span class="hud-v" id="hudScore">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-k">金色圓環</span>
+            <span class="hud-v"><span class="gold" id="hudRings">0</span></span>
+          </div>
+        </div>
+        <button class="game-exit" type="button" id="gameExit">回到官網 ✕</button>
+      </div>
+      <p class="game-toast" id="gameToast" aria-hidden="true"></p>
+      <p class="game-hint" id="gameHint">拖曳手指 / 移動滑鼠 / 方向鍵，控制紙飛機</p>
+      <div class="fail-panel" id="failPanel" hidden>
+        <h2>失敗了</h2>
+        <p class="fail-sub">哎呀，紙飛機墜機了！</p>
+        <p class="fail-score">這次分數 <strong id="failScore">0</strong> 分 · 穿過 <strong id="failRings">0</strong> 個圓環</p>
+        <p class="countdown-num" id="countdownNum" aria-live="polite">10</p>
+        <p class="countdown-label">秒後自動回到官網</p>
+        <div class="countdown-track" aria-hidden="true">
+          <div class="countdown-fill" id="countdownFill"></div>
+        </div>
+        <div class="fail-actions">
+          <button class="btn btn-sky" type="button" id="retryBtn">再玩一次</button>
+          <button class="btn btn-home" type="button" id="homeBtn">立刻回到官網</button>
+        </div>
+      </div>
+    </div>
 
     <nav class="layout-switch" aria-label="版型切換">
       <span class="switch-label" aria-hidden="true">版型</span>
@@ -928,42 +1159,700 @@
           );
         }
 
-        /* Paper plane flight */
+        /* ===== Paper plane game =====
+           Pseudo-3D sky flight rendered on canvas (all inline, no
+           external files). Steer with touch drag, mouse, or arrow
+           keys / WASD. Fly through golden rings to score; crash into
+           a floating island or storm cloud and it shows 失敗了,
+           counts down 10 seconds, then returns to the site homepage. */
         var flyBtn = document.getElementById("flyBtn");
-        var plane = document.getElementById("plane");
-        var planeMsg = document.getElementById("planeMsg");
-        var flights = 0;
-        var messages = [
-          "紙飛機起飛了！它帶著第一個故事，飛向藍天。",
-          "又一架！雲層之上，角色們正在等著登場。",
-          "飛得越來越高了——努力的 99%，正在累積中。",
-          "紙飛機在雲端畫了一個圈，像在說：快好了，再等一下。",
-          "滿天都是紙飛機！首支影片上線時，記得回來看看。"
-        ];
-        flyBtn.addEventListener("click", function () {
-          flights += 1;
-          var msg = messages[Math.min(flights - 1, messages.length - 1)];
-          if (reduced || !plane.animate) {
-            plane.style.opacity = "1";
-            planeMsg.textContent = msg;
-            return;
+        var overlay = document.getElementById("gameOverlay");
+        var canvas = document.getElementById("gameCanvas");
+        var ctx = canvas.getContext("2d");
+        var hudScore = document.getElementById("hudScore");
+        var hudRings = document.getElementById("hudRings");
+        var gameHint = document.getElementById("gameHint");
+        var gameToast = document.getElementById("gameToast");
+        var failPanel = document.getElementById("failPanel");
+        var failScore = document.getElementById("failScore");
+        var failRings = document.getElementById("failRings");
+        var countdownNum = document.getElementById("countdownNum");
+        var countdownFill = document.getElementById("countdownFill");
+
+        var W = 0, H = 0, focal = 600, maxX = 8, maxY = 5;
+        var state = "idle"; /* idle | playing | crashing | failed */
+        var rafId = null, lastT = 0, elapsed = 0;
+        var speed = 26, distance = 0, score = 0, rings = 0, shownScore = -1;
+        var spawnTimer = 0, cloudTimer = 0, windTimer = 0, trailTimer = 0;
+        var crashT = 0, failStart = 0, shake = 0, hintTimer = null, toastTimer = null;
+        var plane = { x: 0, y: 0, vx: 0, vy: 0, bank: 0, rot: 0 };
+        var entities = [], particles = [], floaters = [], trail = [];
+        var keys = {};
+        var pointer = { seen: false, tx: 0, ty: 0 };
+        var audioCtx = null;
+
+        function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+        function rand(lo, hi) { return lo + Math.random() * (hi - lo); }
+
+        function resize() {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          focal = Math.min(W * 1.3, H * 1.05);
+          maxX = clamp((W / H) * 7.2, 4.6, 9);
+          maxY = clamp((H / W) * 6.4, 3.8, 5.6);
+        }
+        window.addEventListener("resize", function () {
+          if (state !== "idle") resize();
+        });
+
+        /* --- sound (synthesized, starts on the tap that opens the game) --- */
+        function initAudio() {
+          try {
+            if (!audioCtx) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+          } catch (e) { audioCtx = null; }
+        }
+        function tone(freqA, freqB, dur, type, vol, delay) {
+          if (!audioCtx) return;
+          try {
+            var t0 = audioCtx.currentTime + (delay || 0);
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freqA, t0);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(freqB, 1), t0 + dur);
+            gain.gain.setValueAtTime(vol, t0);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.05);
+          } catch (e) {}
+        }
+        function noiseBurst(dur, filterFreq, vol, sweepTo) {
+          if (!audioCtx) return;
+          try {
+            var len = Math.floor(audioCtx.sampleRate * dur);
+            var buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            var data = buffer.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            var src = audioCtx.createBufferSource();
+            src.buffer = buffer;
+            var filter = audioCtx.createBiquadFilter();
+            filter.type = sweepTo ? "bandpass" : "lowpass";
+            filter.frequency.setValueAtTime(filterFreq, audioCtx.currentTime);
+            if (sweepTo) {
+              filter.frequency.exponentialRampToValueAtTime(sweepTo, audioCtx.currentTime + dur);
+            }
+            var gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+            src.connect(filter).connect(gain).connect(audioCtx.destination);
+            src.start();
+          } catch (e) {}
+        }
+
+        /* --- world helpers --- */
+        function camX() { return plane.x * 0.38; }
+        function camY() { return plane.y * 0.4; }
+        function project(x, y, z) {
+          var s = focal / (z + 14);
+          return {
+            x: W / 2 + (x - camX()) * s,
+            y: H * 0.54 - (y - camY()) * s,
+            s: s
+          };
+        }
+        function spawn(type, x, y, z, r) {
+          entities.push({
+            type: type, x: x, y: y, z: z, r: r,
+            seed: Math.random() * 100, passed: false, prevZ: z
+          });
+        }
+        function spawnDecoCloud(z) {
+          spawn("cloud", rand(-17, 17), rand(-7.5, 8.5), z, rand(3, 6.5));
+        }
+        function burst(x, y, colors, n, power) {
+          for (var i = 0; i < n; i++) {
+            var a = Math.random() * Math.PI * 2;
+            var v = rand(0.3, 1) * power;
+            particles.push({
+              x: x, y: y, z: rand(-0.5, 1.5),
+              vx: Math.cos(a) * v, vy: Math.sin(a) * v + 1.5,
+              life: rand(0.5, 1.1), maxLife: 1.1,
+              size: rand(0.09, 0.22),
+              color: colors[Math.floor(Math.random() * colors.length)]
+            });
           }
-          var stage = plane.parentElement;
-          var w = stage.clientWidth;
-          var travel = Math.max(w - 90, 120);
-          plane.getAnimations().forEach(function (a) { a.cancel(); });
-          var anim = plane.animate(
-            [
-              { transform: "translate(0, 0) rotate(0deg)", opacity: 0, offset: 0 },
-              { transform: "translate(" + travel * 0.18 + "px, -64px) rotate(-14deg)", opacity: 1, offset: 0.22 },
-              { transform: "translate(" + travel * 0.45 + "px, -18px) rotate(10deg)", opacity: 1, offset: 0.48 },
-              { transform: "translate(" + travel * 0.72 + "px, -86px) rotate(-10deg)", opacity: 1, offset: 0.74 },
-              { transform: "translate(" + travel + "px, -58px) rotate(4deg)", opacity: 0, offset: 1 }
-            ],
-            { duration: 2600, easing: "ease-in-out" }
-          );
-          anim.onfinish = function () { planeMsg.textContent = msg; };
-          planeMsg.textContent = "紙飛機飛翔中……";
+        }
+
+        function reset() {
+          plane = { x: 0, y: 0, vx: 0, vy: 0, bank: 0, rot: 0 };
+          entities = []; particles = []; floaters = []; trail = [];
+          speed = 26; distance = 0; score = 0; rings = 0; shownScore = -1;
+          elapsed = 0; spawnTimer = 2.4; cloudTimer = 0; windTimer = 0;
+          crashT = 0; shake = 0;
+          pointer.seen = false; keys = {};
+          failPanel.hidden = true;
+          hudScore.textContent = "0";
+          hudRings.textContent = "0";
+          for (var i = 0; i < 16; i++) spawnDecoCloud(rand(12, 135));
+          /* First golden ring straight ahead: an early success. */
+          spawn("ring", 0, 0.4, 66, 2.5);
+        }
+
+        function toast(text) {
+          gameToast.textContent = text;
+          gameToast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            gameToast.classList.remove("show");
+          }, 1400);
+        }
+
+        function startGame() {
+          initAudio();
+          overlay.hidden = false;
+          document.body.style.overflow = "hidden";
+          resize();
+          reset();
+          state = "playing";
+          gameHint.classList.remove("faded");
+          clearTimeout(hintTimer);
+          hintTimer = setTimeout(function () {
+            gameHint.classList.add("faded");
+          }, 5200);
+          toast("出發！");
+          noiseBurst(0.7, 420, 0.1, 1700);
+          lastT = performance.now();
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function exitGame(toTop) {
+          state = "idle";
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          clearTimeout(hintTimer);
+          clearTimeout(toastTimer);
+          overlay.hidden = true;
+          document.body.style.overflow = "";
+          if (toTop) {
+            window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+          }
+          flyBtn.focus();
+        }
+
+        function crash() {
+          state = "crashing";
+          crashT = 0;
+          shake = reduced ? 0 : 15;
+          burst(plane.x, plane.y, ["#ffffff", "#bfe0f7", "#ffd166", "#7cc7fa"], 42, 7);
+          noiseBurst(0.55, 380, 0.32, 0);
+          tone(190, 42, 0.7, "triangle", 0.22, 0);
+        }
+
+        function showFail() {
+          state = "failed";
+          failScore.textContent = String(score);
+          failRings.textContent = String(rings);
+          countdownNum.textContent = "10";
+          countdownFill.style.width = "100%";
+          failPanel.hidden = false;
+          failStart = performance.now();
+          document.getElementById("retryBtn").focus();
+        }
+
+        /* --- update --- */
+        function update(dt, now) {
+          elapsed += dt;
+          if (state === "playing") {
+            var cap = reduced ? 42 : 58;
+            speed = Math.min(cap, 26 + elapsed * 0.55);
+            distance += speed * dt;
+            score = Math.floor(distance) + rings * 100;
+            if (score !== shownScore) {
+              shownScore = score;
+              hudScore.textContent = String(score);
+            }
+            steer(dt);
+            spawnThings(dt);
+          } else if (state === "crashing") {
+            speed += (3 - speed) * Math.min(1, dt * 2.4);
+            crashT += dt;
+            plane.rot += dt * 6.5;
+            plane.y -= dt * 6.2;
+            plane.x += plane.vx * dt * 0.5;
+            plane.vx *= Math.exp(-dt * 1.6);
+            if (crashT >= 1.05) showFail();
+          } else if (state === "failed") {
+            speed += (5 - speed) * Math.min(1, dt * 1.5);
+            if (plane.y > -maxY - 6) {
+              plane.rot += dt * 2.2;
+              plane.y -= dt * 2.4;
+            }
+            var remain = 10 - (now - failStart) / 1000;
+            if (remain <= 0) {
+              exitGame(true);
+              return;
+            }
+            countdownNum.textContent = String(Math.ceil(remain));
+            countdownFill.style.width = (remain * 10) + "%";
+          }
+          if (shake > 0) shake = Math.max(0, shake - dt * 26);
+
+          /* move world toward the plane */
+          for (var i = entities.length - 1; i >= 0; i--) {
+            var e = entities[i];
+            e.prevZ = e.z;
+            e.z -= speed * dt;
+            if (e.z < -8) { entities.splice(i, 1); continue; }
+            if (state !== "playing") continue;
+            var dx = e.x - plane.x, dy = e.y - plane.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if ((e.type === "island" || e.type === "storm") &&
+                e.z > -1.6 && e.z < 1.6 && dist < e.r * 0.78 + 0.45) {
+              crash();
+              break;
+            }
+            if (e.type === "ring" && !e.passed && e.prevZ > 0 && e.z <= 0) {
+              e.passed = true;
+              if (dist < e.r * 0.82) {
+                rings += 1;
+                hudRings.textContent = String(rings);
+                burst(e.x, e.y, ["#ffd166", "#f5b301", "#ffffff"], 26, 5);
+                floaters.push({ x: e.x, y: e.y + 1.6, z: 2, text: "+100", life: 1 });
+                tone(880, 880, 0.14, "sine", 0.16, 0);
+                tone(1318, 1318, 0.22, "sine", 0.16, 0.1);
+                if (rings % 5 === 0) toast("太棒了！穿過 " + rings + " 個圓環");
+              }
+            }
+          }
+          /* contrail */
+          if (state === "playing") {
+            trailTimer -= dt;
+            if (trailTimer <= 0) {
+              trailTimer = 0.035;
+              trail.push({ x: plane.x, y: plane.y - 0.55, z: 1.2, life: 0.85 });
+              if (trail.length > 70) trail.shift();
+            }
+          }
+          for (var t = trail.length - 1; t >= 0; t--) {
+            trail[t].z += speed * dt * 0.92;
+            trail[t].life -= dt;
+            if (trail[t].life <= 0) trail.splice(t, 1);
+          }
+          for (var p = particles.length - 1; p >= 0; p--) {
+            var pt = particles[p];
+            pt.life -= dt;
+            if (pt.life <= 0) { particles.splice(p, 1); continue; }
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.vy -= dt * 3.2;
+            pt.z += speed * dt * 0.55;
+          }
+          for (var f = floaters.length - 1; f >= 0; f--) {
+            floaters[f].life -= dt;
+            floaters[f].y += dt * 1.7;
+            floaters[f].z += speed * dt * 0.4;
+            if (floaters[f].life <= 0) floaters.splice(f, 1);
+          }
+        }
+
+        function steer(dt) {
+          var kx = (keys.ArrowRight || keys.KeyD ? 1 : 0) -
+                   (keys.ArrowLeft || keys.KeyA ? 1 : 0);
+          var ky = (keys.ArrowUp || keys.KeyW ? 1 : 0) -
+                   (keys.ArrowDown || keys.KeyS ? 1 : 0);
+          if (kx !== 0) {
+            plane.vx += kx * 52 * dt;
+          } else if (pointer.seen) {
+            var wantVx = clamp((pointer.tx - plane.x) * 5.5, -17, 17);
+            plane.vx += (wantVx - plane.vx) * Math.min(1, dt * 7);
+          } else {
+            plane.vx += (clamp(-plane.x * 1.4, -4, 4) - plane.vx) * Math.min(1, dt * 2);
+          }
+          if (ky !== 0) {
+            plane.vy += ky * 46 * dt;
+          } else if (pointer.seen) {
+            var wantVy = clamp((pointer.ty - plane.y) * 5.5, -15, 15);
+            plane.vy += (wantVy - plane.vy) * Math.min(1, dt * 7);
+          } else {
+            plane.vy += (clamp(-plane.y * 1.2, -3.5, 3.5) - plane.vy) * Math.min(1, dt * 2);
+          }
+          plane.vx = clamp(plane.vx, -19, 19);
+          plane.vy = clamp(plane.vy, -16, 16);
+          plane.x = clamp(plane.x + plane.vx * dt, -maxX, maxX);
+          plane.y = clamp(plane.y + plane.vy * dt, -maxY, maxY);
+          var targetBank = clamp(plane.vx * 0.055, -0.78, 0.78);
+          plane.bank += (targetBank - plane.bank) * Math.min(1, dt * 6);
+          plane.rot = plane.bank + clamp(-plane.vy * 0.012, -0.2, 0.2);
+        }
+
+        function spawnThings(dt) {
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            spawnTimer = clamp(1.25 - elapsed * 0.011, 0.62, 1.25) * rand(0.85, 1.2);
+            var roll = Math.random();
+            var x = rand(-maxX * 0.92, maxX * 0.92);
+            var y = rand(-maxY * 0.88, maxY * 0.92);
+            if (roll < 0.34) {
+              spawn("ring", x, y, 132, 2.5);
+            } else if (roll < 0.72) {
+              spawn("island", x, y, 132, rand(2.05, 2.55));
+              maybeSecondObstacle(x, y);
+            } else {
+              spawn("storm", x, y, 132, rand(2.3, 2.7));
+              maybeSecondObstacle(x, y);
+            }
+          }
+          cloudTimer -= dt;
+          if (cloudTimer <= 0) {
+            cloudTimer = rand(0.3, 0.65);
+            spawnDecoCloud(135);
+          }
+          windTimer -= dt;
+          if (windTimer <= 0) {
+            windTimer = 0.09;
+            spawn("wind", rand(-maxX - 3, maxX + 3), rand(-maxY - 2, maxY + 2), 90, 1);
+          }
+        }
+        function maybeSecondObstacle(x, y) {
+          if (elapsed < 16 || Math.random() > 0.3) return;
+          var x2 = x + (x > 0 ? -1 : 1) * rand(5.6, 8.4);
+          if (Math.abs(x2) > maxX) return;
+          var y2 = clamp(y + rand(-3.4, 3.4), -maxY * 0.88, maxY * 0.92);
+          spawn(Math.random() < 0.55 ? "island" : "storm", x2, y2, 132, rand(2.05, 2.6));
+        }
+
+        /* --- drawing --- */
+        function ellipse(x, y, rx, ry, color) {
+          ctx.beginPath();
+          ctx.ellipse(x, y, Math.max(rx, 0.1), Math.max(ry, 0.1), 0, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+        function poly(points, color) {
+          ctx.beginPath();
+          ctx.moveTo(points[0][0], points[0][1]);
+          for (var i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+
+        function drawCloudShape(x, y, size, seed, dark) {
+          var puffs = dark
+            ? ["#43566a", "#54687c", "#63798f", "#54687c", "#43566a"]
+            : ["#cfe7fa", "#ffffff", "#ffffff", "#f2f9ff", "#e3f1fd"];
+          var offs = [[-0.62, 0.14, 0.52], [-0.3, -0.16, 0.66], [0.08, -0.3, 0.78],
+                      [0.48, -0.12, 0.62], [0.74, 0.16, 0.46]];
+          for (var i = 0; i < offs.length; i++) {
+            ellipse(x + offs[i][0] * size, y + offs[i][1] * size,
+                    offs[i][2] * size, offs[i][2] * size * 0.62, puffs[i]);
+          }
+          ellipse(x, y + size * 0.3, size * 0.95, size * 0.3, dark ? "#3b4d60" : "#dceffc");
+          if (dark) {
+            ctx.strokeStyle = "rgba(190,220,245,0.55)";
+            ctx.lineWidth = Math.max(1.4, size * 0.035);
+            ctx.lineCap = "round";
+            for (var r = 0; r < 6; r++) {
+              var rx = x + (r - 2.5) * size * 0.3;
+              var ry = y + size * (0.62 + ((seed + r * 7) % 3) * 0.12);
+              ctx.beginPath();
+              ctx.moveTo(rx, ry);
+              ctx.lineTo(rx - size * 0.08, ry + size * 0.34);
+              ctx.stroke();
+            }
+            if ((elapsed * 1.6 + seed) % 3 < 0.22) {
+              poly([[x + size * 0.05, y + size * 0.45],
+                    [x - size * 0.22, y + size * 1.05],
+                    [x + size * 0.02, y + size * 1.02],
+                    [x - size * 0.14, y + size * 1.5],
+                    [x + size * 0.34, y + size * 0.88],
+                    [x + size * 0.12, y + size * 0.9]], "#ffd166");
+            }
+          }
+        }
+
+        function drawIsland(x, y, size, seed) {
+          /* rock body */
+          poly([[x - size * 0.95, y], [x, y + size * 0.1], [x - size * 0.12, y + size * 1.5],
+                [x - size * 0.48, y + size * 0.85]], "#7d5f49");
+          poly([[x + size * 0.95, y], [x, y + size * 0.1], [x - size * 0.12, y + size * 1.5],
+                [x + size * 0.42, y + size * 0.8]], "#96755a");
+          /* grass top */
+          ellipse(x, y, size, size * 0.34, "#2f8f4e");
+          ellipse(x, y - size * 0.07, size * 0.92, size * 0.3, "#43b25f");
+          ellipse(x - size * 0.18, y - size * 0.14, size * 0.55, size * 0.18, "#5cc878");
+          /* tree */
+          var tx = x + ((seed % 10) / 10 - 0.5) * size * 0.9;
+          var ty = y - size * 0.22;
+          ctx.fillStyle = "#6b4a33";
+          ctx.fillRect(tx - size * 0.045, ty - size * 0.42, size * 0.09, size * 0.45);
+          ellipse(tx, ty - size * 0.72, size * 0.34, size * 0.34, "#2f8f4e");
+          ellipse(tx - size * 0.24, ty - size * 0.52, size * 0.24, size * 0.24, "#37a35a");
+          ellipse(tx + size * 0.24, ty - size * 0.52, size * 0.24, size * 0.24, "#43b25f");
+          /* bush + flowers */
+          ellipse(x + size * 0.55, y - size * 0.16, size * 0.2, size * 0.15, "#37a35a");
+          ellipse(x - size * 0.6, y - size * 0.12, size * 0.16, size * 0.12, "#2f8f4e");
+          ellipse(x + size * 0.3, y - size * 0.2, size * 0.05, size * 0.05, "#ffd166");
+          ellipse(x - size * 0.35, y - size * 0.24, size * 0.05, size * 0.05, "#ffffff");
+        }
+
+        function drawRing(x, y, size, seed) {
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.ellipse(x, y, size, size * 0.94, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255,209,102,0.35)";
+          ctx.lineWidth = size * 0.36;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(x, y, size, size * 0.94, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = "#f5b301";
+          ctx.lineWidth = size * 0.17;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(x, y, size, size * 0.94, 0, Math.PI * 1.05, Math.PI * 1.55);
+          ctx.strokeStyle = "rgba(255,255,255,0.8)";
+          ctx.lineWidth = size * 0.06;
+          ctx.stroke();
+          for (var i = 0; i < 4; i++) {
+            var a = elapsed * 2.4 + seed + i * Math.PI / 2;
+            ellipse(x + Math.cos(a) * size, y + Math.sin(a) * size * 0.94,
+                    size * 0.07, size * 0.07, "#ffe9b3");
+          }
+          ctx.restore();
+        }
+
+        function drawPlaneShape() {
+          if (state === "failed" && plane.y < -maxY - 5) return;
+          var p = project(plane.x, plane.y + Math.sin(elapsed * 2.2) * 0.1, 0);
+          var size = clamp(Math.min(W, H) * 0.13, 46, 86);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          /* soft glow */
+          var glow = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.9);
+          glow.addColorStop(0, "rgba(255,255,255,0.35)");
+          glow.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(-size * 1.9, -size * 1.9, size * 3.8, size * 3.8);
+          ctx.rotate(plane.rot);
+          ctx.scale(size * (1 - Math.abs(plane.bank) * 0.16),
+                    size * clamp(1 - plane.vy * 0.014, 0.84, 1.16));
+          ctx.shadowColor = "rgba(6,42,74,0.35)";
+          ctx.shadowBlur = 0.18;
+          ctx.shadowOffsetY = 0.14;
+          /* wings (viewed from behind, nose up) */
+          poly([[0, -1.25], [-1.4, 0.52], [-0.24, 0.78], [0, 0.4]], "#ffffff");
+          poly([[0, -1.25], [1.4, 0.52], [0.24, 0.78], [0, 0.4]], "#dceefb");
+          /* center keel */
+          poly([[0, -1.25], [-0.24, 0.78], [0.24, 0.78]], "#a9cdea");
+          poly([[0, 0.28], [-0.13, 0.78], [0.13, 0.78]], "#ffd166");
+          ctx.shadowColor = "transparent";
+          ctx.strokeStyle = "rgba(79,150,205,0.55)";
+          ctx.lineWidth = 0.035;
+          ctx.beginPath();
+          ctx.moveTo(0, -1.25); ctx.lineTo(-0.24, 0.78);
+          ctx.moveTo(0, -1.25); ctx.lineTo(0.24, 0.78);
+          ctx.moveTo(-1.4, 0.52); ctx.lineTo(-0.24, 0.78);
+          ctx.moveTo(1.4, 0.52); ctx.lineTo(0.24, 0.78);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function draw() {
+          ctx.save();
+          if (shake > 0) {
+            ctx.translate(rand(-shake, shake) * 0.5, rand(-shake, shake) * 0.5);
+          }
+          /* sky */
+          var sky = ctx.createLinearGradient(0, 0, 0, H);
+          sky.addColorStop(0, "#1463c4");
+          sky.addColorStop(0.45, "#2f96e8");
+          sky.addColorStop(0.78, "#7cc7fa");
+          sky.addColorStop(1, "#cdeaff");
+          ctx.fillStyle = sky;
+          ctx.fillRect(-24, -24, W + 48, H + 48);
+          /* sun */
+          var sunX = W * 0.84 - camX() * 6, sunY = H * 0.15 - camY() * 4;
+          var sunGlow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, H * 0.34);
+          sunGlow.addColorStop(0, "rgba(255,236,170,0.95)");
+          sunGlow.addColorStop(0.25, "rgba(255,220,130,0.45)");
+          sunGlow.addColorStop(1, "rgba(255,220,130,0)");
+          ctx.fillStyle = sunGlow;
+          ctx.fillRect(sunX - H * 0.34, sunY - H * 0.34, H * 0.68, H * 0.68);
+          ellipse(sunX, sunY, H * 0.045, H * 0.045, "#fff3c4");
+          /* far floating islands on the horizon */
+          for (var i = 0; i < 7; i++) {
+            var span = W + 460;
+            var fx = ((i * 317 + 140 - distance * 0.55 - camX() * 16) % span + span) % span - 230;
+            var fy = H * (0.66 + (i % 3) * 0.055) + camY() * 5;
+            var fs = 34 + (i % 4) * 17;
+            ctx.globalAlpha = 0.5;
+            poly([[fx - fs, fy], [fx + fs, fy], [fx, fy + fs * 1.25]], "#5b84ad");
+            ellipse(fx, fy, fs, fs * 0.3, "#6f9cc4");
+            ellipse(fx, fy - fs * 0.42, fs * 0.3, fs * 0.3, "#6f9cc4");
+            ctx.globalAlpha = 1;
+          }
+          /* birds */
+          ctx.strokeStyle = "rgba(18,49,78,0.65)";
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = "round";
+          for (var b = 0; b < 5; b++) {
+            var bx = ((b * 263 + elapsed * (14 + b * 3)) % (W + 160)) - 80;
+            var by = H * (0.16 + b * 0.05) + Math.sin(elapsed * 1.7 + b * 2) * 9 - camY() * 6;
+            var flap = Math.sin(elapsed * 9 + b * 1.7) * 5;
+            ctx.beginPath();
+            ctx.moveTo(bx - 13, by + flap);
+            ctx.quadraticCurveTo(bx - 5, by - 5, bx, by);
+            ctx.quadraticCurveTo(bx + 5, by - 5, bx + 13, by + flap);
+            ctx.stroke();
+          }
+          /* world entities, far to near */
+          var sorted = entities.slice().sort(function (a, b2) { return b2.z - a.z; });
+          for (var k = 0; k < sorted.length; k++) {
+            var e = sorted[k];
+            var p = project(e.x, e.y, e.z);
+            var size = e.r * p.s;
+            if (p.x < -size * 2.4 || p.x > W + size * 2.4 ||
+                p.y < -size * 2.4 || p.y > H + size * 2.4) continue;
+            var fade = clamp((138 - e.z) / 26, 0, 1);
+            ctx.globalAlpha = fade;
+            if (e.type === "cloud") {
+              ctx.globalAlpha = fade * clamp(0.92 - Math.max(0, 14 - e.z) * 0.05, 0.25, 0.92);
+              drawCloudShape(p.x, p.y, size, e.seed, false);
+            } else if (e.type === "storm") {
+              drawCloudShape(p.x, p.y, size, e.seed, true);
+            } else if (e.type === "island") {
+              drawIsland(p.x, p.y, size, e.seed);
+            } else if (e.type === "ring") {
+              if (!e.passed || e.z > -2) drawRing(p.x, p.y, size, e.seed);
+            } else if (e.type === "wind") {
+              ctx.strokeStyle = "rgba(255,255,255,0.5)";
+              ctx.lineWidth = Math.max(1.2, p.s * 0.045);
+              var len = p.s * (0.7 + speed * 0.02);
+              var dirX = (p.x - W / 2), dirY = (p.y - H * 0.54);
+              var dl = Math.sqrt(dirX * dirX + dirY * dirY) || 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x + dirX / dl * len, p.y + dirY / dl * len);
+              ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+          }
+          /* cloud sea below */
+          var seaY = H * 0.9 + camY() * 9;
+          var seaGrad = ctx.createLinearGradient(0, seaY - H * 0.06, 0, H);
+          seaGrad.addColorStop(0, "rgba(255,255,255,0)");
+          seaGrad.addColorStop(0.45, "rgba(240,249,255,0.88)");
+          seaGrad.addColorStop(1, "#ffffff");
+          ctx.fillStyle = seaGrad;
+          ctx.fillRect(-24, seaY - H * 0.06, W + 48, H - seaY + H * 0.06 + 24);
+          for (var row = 0; row < 3; row++) {
+            var spacing = 150 - row * 26;
+            var off = (distance * (7 + row * 5) + camX() * (20 + row * 16)) % spacing;
+            for (var cx = -spacing; cx < W + spacing; cx += spacing) {
+              ellipse(cx - off + (row % 2) * 40, seaY + row * H * 0.045,
+                      spacing * 0.62, H * 0.038, row === 0 ? "rgba(255,255,255,0.75)" : "#ffffff");
+            }
+          }
+          /* contrail */
+          for (var t = 0; t < trail.length; t++) {
+            var tp = project(trail[t].x, trail[t].y, trail[t].z);
+            ctx.globalAlpha = trail[t].life * 0.4;
+            ellipse(tp.x, tp.y, tp.s * 0.17, tp.s * 0.12, "#ffffff");
+          }
+          ctx.globalAlpha = 1;
+          drawPlaneShape();
+          /* particles */
+          for (var q = 0; q < particles.length; q++) {
+            var pp = project(particles[q].x, particles[q].y, particles[q].z);
+            ctx.globalAlpha = clamp(particles[q].life / particles[q].maxLife, 0, 1);
+            ellipse(pp.x, pp.y, particles[q].size * pp.s, particles[q].size * pp.s,
+                    particles[q].color);
+          }
+          ctx.globalAlpha = 1;
+          /* floating score text */
+          ctx.textAlign = "center";
+          ctx.font = "700 " + clamp(Math.min(W, H) * 0.055, 24, 40) + "px 'Noto Sans TC', sans-serif";
+          for (var f = 0; f < floaters.length; f++) {
+            var fp = project(floaters[f].x, floaters[f].y, floaters[f].z);
+            ctx.globalAlpha = clamp(floaters[f].life, 0, 1);
+            ctx.fillStyle = "#ffd166";
+            ctx.strokeStyle = "rgba(6,42,74,0.55)";
+            ctx.lineWidth = 4;
+            ctx.strokeText(floaters[f].text, fp.x, fp.y);
+            ctx.fillText(floaters[f].text, fp.x, fp.y);
+          }
+          ctx.globalAlpha = 1;
+          ctx.restore();
+        }
+
+        function loop(now) {
+          if (state === "idle") return;
+          rafId = requestAnimationFrame(loop);
+          var dt = Math.min(0.05, (now - lastT) / 1000);
+          if (dt <= 0) dt = 0.016;
+          lastT = now;
+          try {
+            update(dt, now);
+            if (state !== "idle") draw();
+          } catch (err) {
+            /* keep the game running even if a frame fails */
+          }
+        }
+
+        /* --- input --- */
+        function setPointer(clientX, clientY) {
+          var nx = clamp((clientX - W / 2) / (W / 2), -1, 1);
+          var ny = clamp(-(clientY - H * 0.54) / (H * 0.46), -1, 1);
+          pointer.tx = nx * maxX * 1.05;
+          pointer.ty = ny * maxY * 1.05;
+          pointer.seen = true;
+        }
+        overlay.addEventListener("pointermove", function (e) {
+          if (state === "playing") setPointer(e.clientX, e.clientY);
+        });
+        overlay.addEventListener("pointerdown", function (e) {
+          initAudio();
+          if (state === "playing") setPointer(e.clientX, e.clientY);
+        });
+        overlay.addEventListener("touchmove", function (e) {
+          e.preventDefault();
+        }, { passive: false });
+        window.addEventListener("keydown", function (e) {
+          if (state === "idle") return;
+          if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].indexOf(e.code) >= 0) {
+            e.preventDefault();
+          }
+          if (e.code === "Escape") { exitGame(false); return; }
+          keys[e.code] = true;
+        });
+        window.addEventListener("keyup", function (e) {
+          keys[e.code] = false;
+        });
+
+        flyBtn.addEventListener("click", startGame);
+        document.getElementById("gameExit").addEventListener("click", function () {
+          exitGame(false);
+        });
+        document.getElementById("homeBtn").addEventListener("click", function () {
+          exitGame(true);
+        });
+        document.getElementById("retryBtn").addEventListener("click", function () {
+          reset();
+          state = "playing";
+          toast("出發！");
+          noiseBurst(0.7, 420, 0.1, 1700);
+          lastT = performance.now();
         });
       })();
     </script>
