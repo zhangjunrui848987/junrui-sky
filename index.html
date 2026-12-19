@@ -1645,25 +1645,27 @@
           ctx.fillStyle = glow;
           ctx.fillRect(-size * 1.9, -size * 1.9, size * 3.8, size * 3.8);
           ctx.rotate(plane.rot);
+          /* flatter, viewed slightly from above/behind so it reads as
+             flying forward instead of standing upright */
           ctx.scale(size * (1 - Math.abs(plane.bank) * 0.16),
-                    size * clamp(1 - plane.vy * 0.014, 0.84, 1.16));
+                    size * 0.72 * clamp(1 - plane.vy * 0.01, 0.88, 1.12));
           ctx.shadowColor = "rgba(6,42,74,0.35)";
           ctx.shadowBlur = 0.18;
           ctx.shadowOffsetY = 0.14;
-          /* wings (viewed from behind, nose up) */
-          poly([[0, -1.25], [-1.4, 0.52], [-0.24, 0.78], [0, 0.4]], "#ffffff");
-          poly([[0, -1.25], [1.4, 0.52], [0.24, 0.78], [0, 0.4]], "#dceefb");
+          /* wings swept back, short nose pointing forward (up-screen) */
+          poly([[0, -0.82], [-1.55, 0.42], [-0.3, 0.62], [0, 0.3]], "#ffffff");
+          poly([[0, -0.82], [1.55, 0.42], [0.3, 0.62], [0, 0.3]], "#dceefb");
           /* center keel */
-          poly([[0, -1.25], [-0.24, 0.78], [0.24, 0.78]], "#a9cdea");
-          poly([[0, 0.28], [-0.13, 0.78], [0.13, 0.78]], "#ffd166");
+          poly([[0, -0.82], [-0.3, 0.62], [0.3, 0.62]], "#a9cdea");
+          poly([[0, 0.18], [-0.15, 0.62], [0.15, 0.62]], "#ffd166");
           ctx.shadowColor = "transparent";
           ctx.strokeStyle = "rgba(79,150,205,0.55)";
           ctx.lineWidth = 0.035;
           ctx.beginPath();
-          ctx.moveTo(0, -1.25); ctx.lineTo(-0.24, 0.78);
-          ctx.moveTo(0, -1.25); ctx.lineTo(0.24, 0.78);
-          ctx.moveTo(-1.4, 0.52); ctx.lineTo(-0.24, 0.78);
-          ctx.moveTo(1.4, 0.52); ctx.lineTo(0.24, 0.78);
+          ctx.moveTo(0, -0.82); ctx.lineTo(-0.3, 0.62);
+          ctx.moveTo(0, -0.82); ctx.lineTo(0.3, 0.62);
+          ctx.moveTo(-1.55, 0.42); ctx.lineTo(-0.3, 0.62);
+          ctx.moveTo(1.55, 0.42); ctx.lineTo(0.3, 0.62);
           ctx.stroke();
           ctx.restore();
         }
